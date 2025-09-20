@@ -12,12 +12,13 @@ import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.nullvoid.blocks.ModBlocks;
 import org.slf4j.Logger;
 
 // The value here should match an entry in the META-INF/mods.toml file
 @Mod(Questline.MODID)
 public class Questline {
-    public static final String MODID = "questline_comms_mod";
+    public static final String MODID = "questline";
 
     private static final Logger LOGGER = LogUtils.getLogger();
 
@@ -26,7 +27,8 @@ public class Questline {
 
         modEventBus.addListener(this::commonSetup);
 
-
+        ModBlocks.register(modEventBus);
+        VillagerMod.register(modEventBus);
 
         // Register ourselves for server and other game events we are interested in
         MinecraftForge.EVENT_BUS.register(this);
@@ -60,4 +62,5 @@ public class Questline {
 
         }
     }
+
 }
